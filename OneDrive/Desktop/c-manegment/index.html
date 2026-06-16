@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Management System</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="authPage">
+
+    <div class="auth-card">
+
+        <h1>🏥 Clinic CMS</h1>
+
+        <p>Login to continue</p>
+
+        <input type="email" id="email" placeholder="Email">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <button onclick="signUp()" class="secondary">
+            Sign Up
+        </button>
+
+    </div>
+
+</div>
+
+<!-- APP -->
+
+<div id="app">
+
+    <aside class="sidebar">
+
+        <h2>Clinic CMS</h2>
+
+        <button onclick="showSection('dashboard')">
+            Dashboard
+        </button>
+
+        <button onclick="showSection('patients')">
+            Patients
+        </button>
+
+        <button onclick="showSection('doctors')">
+            Doctors
+        </button>
+
+        <button onclick="showSection('appointments')">
+            Appointments
+        </button>
+
+        <button onclick="showSection('billing')">
+            Billing
+        </button>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+    <main class="content">
+
+        <!-- Dashboard -->
+
+        <section id="dashboard">
+
+            <h1>Dashboard</h1>
+
+            <div id="stats"></div>
+
+        </section>
+
+        <!-- Patients -->
+
+        <section id="patients" class="hidden">
+
+            <h1>Patients</h1>
+
+            <div class="form-box">
+
+                <input
+                    type="text"
+                    id="patientName"
+                    placeholder="Patient Name"
+                >
+
+                <button onclick="addPatient()">
+                    Add Patient
+                </button>
+
+            </div>
+
+            <div id="patientList"></div>
+
+        </section>
+
+        <!-- Doctors -->
+
+        <section id="doctors" class="hidden">
+
+            <h1>Doctors</h1>
+
+            <div class="form-box">
+
+                <input
+                    type="text"
+                    id="doctorName"
+                    placeholder="Doctor Name"
+                >
+
+                <input
+                    type="text"
+                    id="doctorSpecialization"
+                    placeholder="Specialization"
+                >
+
+                <button onclick="addDoctor()">
+                    Add Doctor
+                </button>
+
+            </div>
+
+            <div id="doctorList"></div>
+
+        </section>
+
+        <!-- Appointments -->
+<section id="appointments" class="hidden">
+
+    <h1>Appointments</h1>
+
+    <div class="form-box">
+
+        <input
+            type="number"
+            id="patientId"
+            placeholder="Patient ID"
+        >
+
+        <input
+            type="number"
+            id="doctorId"
+            placeholder="Doctor ID"
+        >
+
+        <input
+            type="datetime-local"
+            id="appointmentDate"
+        >
+
+        <button onclick="addAppointment()">
+            Book Appointment
+        </button>
+
+    </div>
+
+    <div id="appointmentList"></div>
+
+</section>
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
